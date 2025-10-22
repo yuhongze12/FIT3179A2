@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Exploring Malaysia's Economic Well-being</title>
+
+  <!-- Vega Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
+
+  <!-- Pure.css (仍可用于通用样式，但不再用于布局) -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/purecss@2.0.3/build/pure-min.css"
+        integrity="sha384-cg6SkqEOCV1NbJoCu11+bm0NvBRc8IYLRGXkmNrqUBfTjmMYwNKPWBTIKyw9mHNJ"
+        crossorigin="anonymous">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400&family=Roboto:wght@300;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Style -->
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+
+    /* ✅ 黑色圆角标题栏 */
+    #banner {
+      background-color: #111;
+      border-radius: 15px;
+      padding: 30px 0;
+      margin: 30px auto;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h1.title {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      color: white;
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    /* ✅ 修复后的每一行外框 */
+    .viz-row {
+      display: flex;
+      align-items: stretch;     /* 关键：两栏等高 */
+      width: 90%;
+      margin: 30px auto;
+      border: 2px solid black;
+      border-radius: 12px;
+      background-color: white;
+      box-sizing: border-box;
+    }
+
+    /* ✅ 左右两栏比例 */
+    .viz-row > .pure-u-2-3 {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .viz-row > .pure-u-1-3 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ✅ 分隔竖线修复：贯穿整行 */
+    .border-left {
+      border-left: 2px solid black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .border-right {
+      border-right: 2px solid black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ✅ 图表容器 */
+    .vis-container {
+      width: 95%;
+      margin: 20px auto;
+      box-sizing: border-box;
+    }
+
+    /* ✅ 文本区 */
+    .text_div {
+      padding: 25px;
+    }
+
+    h2 {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      color: #111;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1em;
+      line-height: 1.6em;
+      color: #333;
+    }
+
+    /* ✅ 响应式：手机模式下堆叠显示 */
+    @media (max-width: 768px) {
+      .viz-row {
+        flex-direction: column;
+      }
+
+      .border-left,
+      .border-right {
+        border: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ 黑色标题栏 -->
+  <div id="banner">
+    <h1 class="title">Exploring Malaysia's Economic Well-being</h1>
+  </div>
+
+  <!-- ✅ 第一行：地图 + 说明 -->
+<div class="viz-row">
+  <div class="pure-u-2-3">
+    <div id="vis" class="vis-container"></div>
+  </div>
+
+  <div class="pure-u-1-3 border-left">
+    <div class="text_div">
+      <h2>Economic Distribution Across Malaysia</h2>
+
+      <p>
+        This map illustrates the economic distribution across Malaysia, highlighting regional disparities 
+        in poverty and income inequality.
+      </p>
+
+      <p>
+        In West Malaysia, <b>Kecil Lojing</b> records the highest poverty rate at <b>43.8%</b>, 
+        while <b>Machang</b> shows the highest Gini coefficient at <b>0.41</b>.
+      </p>
+
+      <p>
+        In East Malaysia, <b>Pitas</b> has the highest poverty rate of <b>52.7%</b>, 
+        and <b>Sarikei</b> exhibits the greatest income inequality with a Gini coefficient of <b>0.45</b>.
+      </p>
+
+      <p>
+        These figures reveal that both regions face pockets of economic vulnerability, 
+        though East Malaysia shows slightly greater inequality overall.
+      </p>
+
+      <p style="font-size: 0.9em; color: #555; text-align: right; margin-top: 10px;">
+        <i>Data source: 
+          <a href="https://open.dosm.gov.my/data-catalogue/hies_district?visual=poverty" target="_blank">OpenDOSM – Poverty</a>, 
+          <a href="https://open.dosm.gov.my/data-catalogue/hies_district?visual=gini" target="_blank">OpenDOSM – Gini Coefficient</a>
+        </i>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+  <!-- ✅ 第二行：GDP + 通胀趋势 -->
+  <div class="viz-row">
+    <div class="pure-u-1-3 border-right">
+      <div class="text_div">
+      <h2>Happiness vs GDP per Capita in Southeast Asia (2015–2023)</h2>
+      <p>
+        This scatter plot illustrates the relationship between <b>GDP per capita</b> and 
+        <b>Happiness Score</b> across Southeast Asian countries from 2015 to 2023.
+        Each bubble represents a country, with its <b>size</b> indicating 
+        <b>healthy life expectancy</b>.
+      </p>
+      <p>
+        <b>Singapore</b> consistently ranks highest in both GDP and happiness, 
+        reflecting its stable economic and social well-being.  
+        <b>Malaysia</b>, despite maintaining one of the region's top GDP levels, 
+        shows more fluctuation in happiness, suggesting that 
+        economic growth alone does not guarantee sustained well-being.
+      </p>
+      <p>
+        <i>Source:</i> 
+        <a href="https://www.kaggle.com/datasets/alpercn/whi-inflation/data" 
+           target="_blank" 
+           style="color:#007acc; text-decoration:none;">
+           Kaggle — WHI + Inflation Dataset
+        </a>
+      </p>
+    </div>
+  </div>
+    <div class="pure-u-2-3">
+      <div id="line" class="vis-container"></div>
+    </div>
+  </div>
+
+ <!-- ✅ 第三行：就业 + 说明 -->
+<div class="viz-row">
+  <div class="pure-u-2-3">
+    <div id="employment_combo" class="vis-container"></div>
+  </div>
+  <div class="pure-u-1-3 border-left">
+    <div class="text_div">
+      <h2>Malaysia's Employment Trends (2010–2024)</h2>
+      <p>
+        This dual-axis chart visualizes the relationship between <b>employed persons</b> 
+        (in thousands) and the <b>unemployment rate</b> over a 14-year period.
+      </p>
+      <p>
+        <b>Steady Growth:</b> Employment has grown consistently from 
+        11.8 million in 2010 to 16.4 million in 2024, reflecting Malaysia's 
+        expanding workforce and economic development.
+      </p>
+      <p>
+        <b>COVID-19 Impact:</b> The unemployment rate spiked to <b>4.8% in 2021</b>, 
+        the highest in the observed period, indicating widespread job displacement 
+        during pandemic lockdowns.
+      </p>
+      <p>
+        <b>Recovery:</b> Post-pandemic recovery is evident as unemployment dropped 
+        back to <b>3.3% by 2024</b>, while employment continued its upward trajectory.
+      </p>
+      <p>
+        <i>Source:</i> 
+        <a href="https://open.dosm.gov.my/data-catalogue/lfs_qtr" 
+           target="_blank" 
+           style="color:#007acc; text-decoration:none;">
+           DOSM — Labour Force Statistics (Quarterly)
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+  <!-- ✅ 第四行：家庭支出结构变化 -->
+<div class="viz-row">
+  <div class="pure-u-1-3 border-right">
+    <div class="text_div">
+      <h2>Household Expenditure Composition (2016–2022)</h2>
+      <p>
+        From 2016 to 2022, Malaysian household consumption patterns show 
+        notable shifts across major spending categories.
+      </p>
+      <p>
+        <b>Housing-related expenses</b> remain the largest share at approximately 23%, 
+        staying stable throughout the period. <b>Restaurants and accommodation services</b> 
+        saw significant growth from 13.3% to 16.1%, becoming the second-largest category.
+      </p>
+      <p>
+        Meanwhile, <b>transport spending</b> declined notably from 13.7% to 11.3%, 
+        while <b>food and beverages</b> decreased slightly from 17.7% to 16.3%. 
+        <b>Health expenditure</b> showed the fastest growth, rising from 1.9% to 2.8%.
+      </p>
+      <p>
+        <i>Source:</i>
+        <a href="https://open.dosm.gov.my/data-catalogue/household_expenditure" target="_blank" 
+           style="color:#007acc; text-decoration:none;">
+           DOSM — Household Expenditure Survey
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="pure-u-2-3">
+    <div id="household_expenditure" class="vis-container"></div>
+  </div>
+</div>
+  <!-- ✅ 第五行：家庭收入分布对比 -->
+  <div class="viz-row">
+    <div class="pure-u-1-3 border-right">
+      <div class="text_div">
+        <h2>Income Distribution: Urban-Rural Divide (2019–2022)</h2>
+  <p>
+    This chart compares household income distribution across urban, rural, 
+    and overall Malaysia, revealing significant regional disparities.
+  </p>
+  
+  <p>
+    <b>Urban Concentration:</b> Nearly <b>70% of urban households</b> earned 
+    RM 5,000+ in 2022, compared to just <b>37.5% in rural areas</b> — 
+    highlighting a widening income gap.
+  </p>
+  
+  <p>
+    <b>Rural Challenges:</b> About <b>40% of rural households</b> remain 
+    below RM 4,000, indicating persistent economic vulnerability despite 
+    overall growth.
+  </p>
+        <p>
+          <i>Source:</i>
+          <a href="https://ekonomi.gov.my/en/socio-economic-statistics/household-income-poverty-and-household-expenditure" 
+             target="_blank" style="color:#007acc; text-decoration:none;">
+             DOSM — Household Income & Expenditure
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="pure-u-2-3">
+      <div id="income_trellis" class="vis-container"></div>
+    </div>
+  </div>
+
+
+  <!-- ✅ Vega Embeds -->
+  <script>
+    vegaEmbed("#vis", "map.json", { actions: false });
+    vegaEmbed("#line", "line_dual_axis.json", { actions: false });
+    vegaEmbed("#employment_combo", "unemployment_combo.json", { actions: false });
+    vegaEmbed("#household_expenditure", "stack_area_chart.json", { actions: false });
+     vegaEmbed("#income_trellis", "income_trellis.json", { actions: false });
+  </script>
+</body>
+
+</html>

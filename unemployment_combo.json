@@ -1,0 +1,90 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 550,
+  "height": 380,
+  "data": {
+    "url": "lfs_qtr.csv"
+  },
+  "title": {
+    "text": "Malaysia: Employment vs Unemployment Rate (2010-2024)",
+    "fontSize": 18,
+    "anchor": "start"
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": "Year",
+      "axis": {
+        "format": "%Y",
+        "labelAngle": 0,
+        "labelFontSize": 12,
+        "titleFontSize": 13
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#5DADE2",
+        "opacity": 0.8,
+        "width": 15
+      },
+      "encoding": {
+        "y": {
+          "field": "Employed Person",
+          "type": "quantitative",
+          "title": "Employed Persons (Thousands)",
+          "axis": {
+            "titleColor": "#5DADE2",
+            "labelColor": "#5DADE2",
+            "titleFontSize": 13,
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {"field": "date", "title": "Year", "type": "temporal", "format": "%Y"},
+          {"field": "Employed Person", "title": "Employed Persons (Thousands)", "format": ",.0f"},
+          {"field": "unemployment_rate", "title": "Unemployment Rate (%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "crimson",
+        "strokeWidth": 2.5,
+        "point": {"filled": true, "fill": "crimson", "size": 60}
+      },
+      "encoding": {
+        "y": {
+          "field": "unemployment_rate",
+          "type": "quantitative",
+          "title": "Unemployment Rate (%)",
+          "axis": {
+            "orient": "right",
+            "titleColor": "crimson",
+            "labelColor": "crimson",
+            "titleFontSize": 13,
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {"field": "date", "title": "Year", "type": "temporal", "format": "%Y"},
+          {"field": "unemployment_rate", "title": "Unemployment Rate (%)", "format": ".1f"},
+          {"field": "Employed Person", "title": "Employed Persons (Thousands)", "format": ",.0f"}
+        ]
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {"y": "independent"}
+  },
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    }
+  }
+}

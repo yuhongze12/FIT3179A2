@@ -1,0 +1,184 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 420,
+  "projection": {
+    "type": "mercator",
+    "center": [111.5, 3],
+    "scale": 1600,
+    "translate": [400, 280]
+  },
+  "title": {
+    "text": {
+      "expr": "indicator === 'poverty' ? 'Malaysia District Poverty Rate (2022)' : 'Malaysia District Gini Index (2022)'"
+    },
+    "fontSize": 22,
+    "fontWeight": "bold",
+    "anchor": "start",
+    "dy": -5,
+    "subtitleFontSize": 14
+  },
+  "params": [
+    {
+      "name": "indicator",
+      "value": "poverty",
+      "bind": {
+        "input": "select",
+        "options": ["poverty", "gini"],
+        "labels": ["Poverty Rate (%)", "Gini Index"],
+        "name": "Select indicator: "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "ne_10m_admin_0_countries.json",
+        "format": { "type": "topojson", "feature": "ne_10m_admin_0_countries" }
+      },
+      "transform": [{ "filter": "datum.properties.SOVEREIGNT != 'Malaysia'" }],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#a4c6e1",
+        "stroke": "#91adc7",
+        "strokeWidth": 0.4,
+        "opacity": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "geoBoundaries-MYS-ADM2_simplified.topojson",
+        "format": { "type": "topojson", "feature": "MYSADM2gbOpen" }
+      },
+      "transform": [
+        {
+          "lookup": "properties.shapeName",
+          "from": {
+            "data": { "url": "hies_district.csv" },
+            "key": "district",
+            "fields": ["poverty", "gini"]
+          }
+        },
+        {
+          "calculate": "indicator === 'poverty' ? datum.poverty : datum.gini",
+          "as": "selected_value"
+        },
+        {
+          "calculate": "indicator === 'poverty' ? 'Poverty Rate (%)' : 'Gini Index'",
+          "as": "label"
+        }
+      ],
+      "mark": { "type": "geoshape", "stroke": "white", "strokeWidth": 0.5 },
+      "encoding": {
+        "color": {
+          "field": "selected_value",
+          "type": "quantitative",
+          "scale": { "scheme": "reds" },
+          "legend": {
+            "title": "Indicator Value",
+            "orient": "none",
+            "direction": "vertical",
+            "legendX": 620,
+            "legendY": 420,
+            "labelFontSize": 9,
+            "titleFontSize": 10,
+            "symbolSize": 40,
+            "labelLimit": 60,
+            "titleColor": "#333",
+            "labelColor": "#333"
+          }
+        },
+        "tooltip": [
+          { "field": "properties.shapeName", "title": "District" },
+          { "field": "label", "type": "nominal", "title": "Indicator" },
+          {
+            "field": "selected_value",
+            "type": "quantitative",
+            "title": "Value",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "indicator": "poverty",
+            "lon_start": 101.6,
+            "lat_start": 4.8,
+            "lon_end": 103.8,
+            "lat_end": 6.0,
+            "text": "Kecil Lojing:\nHighest Poverty (West Malaysia)"
+          },
+          {
+            "indicator": "poverty",
+            "lon_start": 117.1,
+            "lat_start": 6.7,
+            "lon_end": 114.5,
+            "lat_end": 7.8,
+            "text": "Pitas:\nHighest Poverty (East Malaysia)"
+          },
+          {
+            "indicator": "gini",
+            "lon_start": 102.2,
+            "lat_start": 5.8,
+            "lon_end": 104.2,
+            "lat_end": 7.4,
+            "text": "Machang:\nHighest Gini (West Malaysia)"
+          },
+          {
+            "indicator": "gini",
+            "lon_start": 111.5,
+            "lat_start": 2.1,
+            "lon_end": 115.2,
+            "lat_end": 3.0,
+            "text": "Sarikei:\nHighest Gini (East Malaysia)"
+          }
+        ]
+      },
+      "transform": [{ "filter": "datum.indicator === indicator" }],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "stroke": "black",
+            "strokeWidth": 1.1,
+            "strokeDash": [3, 2]
+          },
+          "encoding": {
+            "longitude": { "field": "lon_start" },
+            "latitude": { "field": "lat_start" },
+            "longitude2": { "field": "lon_end" },
+            "latitude2": { "field": "lat_end" }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "fontSize": 12.5,
+            "fontWeight": "bold",
+            "dx": 3,
+            "dy": -3,
+            "color": "black"
+          },
+          "encoding": {
+            "longitude": { "field": "lon_end" },
+            "latitude": { "field": "lat_end" },
+            "text": { "field": "text" }
+          }
+        }
+      ]
+    },
+    {
+      "data": { "graticule": { "step": [5, 5] } },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.6,
+        "opacity": 0.5
+      }
+    }
+  ]
+}

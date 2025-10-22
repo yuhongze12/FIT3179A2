@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Happiness Score vs GDP per Capita (2015-2023, Southeast Asia)",
+    "fontSize": 18,
+    "anchor": "start"
+  },
+  "width": 510,
+  "height": 380,
+  "data": {"url": "WHI_Inflation.csv"},
+  "params": [
+    {
+      "name": "year_select",
+      "bind": {
+        "input": "select",
+        "name": "Select Year: ",
+        "options": ["2015","2016","2017","2018","2019","2020","2021","2022","2023"]
+      },
+      "value": "2015"
+    }
+  ],
+  "transform": [
+    {"filter": "toString(datum.Year) == toString(year_select)"}
+  ],
+  "mark": {
+    "type": "circle",
+    "opacity": 0.85,
+    "stroke": "black",
+    "strokeWidth": 0.5
+  },
+  "encoding": {
+    "x": {
+      "field": "GDP per Capita",
+      "type": "quantitative",
+      "title": "GDP per Capita (log index)",
+      "scale": {"zero": false}
+    },
+    "y": {
+      "field": "Score",
+      "type": "quantitative",
+      "title": "Happiness Score",
+      "scale": {"zero": false}
+    },
+    "color": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Country",
+      "legend": {"columns": 2}
+    },
+    "size": {
+      "field": "Healthy life expectancy at birth",
+      "type": "quantitative",
+      "title": "Healthy Life Expectancy",
+      "scale": {"range": [50, 400]}
+    },
+    "tooltip": [
+      {"field": "Country", "title": "Country"},
+      {"field": "Year", "title": "Year"},
+      {"field": "GDP per Capita", "title": "GDP per Capita (log index)", "format": ".2f"},
+      {"field": "Score", "title": "Happiness Score", "format": ".2f"},
+      {"field": "Healthy life expectancy at birth", "title": "Healthy Life Expectancy", "format": ".1f"}
+    ]
+  },
+  "config": {
+    "axis": {"labelFontSize": 12, "titleFontSize": 13},
+    "legend": {"labelFontSize": 11, "titleFontSize": 12}
+  }
+}

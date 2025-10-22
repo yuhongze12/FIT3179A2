@@ -1,0 +1,93 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Income Distribution by Location (2019 vs 2022)",
+    "fontSize": 16,
+    "font": "Roboto",
+    "fontWeight": 700,
+    "anchor": "start"
+  },
+  "data": { "url": "income_distribution.csv" },
+
+  "spacing": 30,
+
+  "facet": {
+    "column": {
+      "field": "year",
+      "type": "ordinal",
+      "title": "Year",
+      "header": {
+        "labelFontSize": 13,
+        "labelFontWeight": 700,
+        "labelFont": "Roboto"
+      }
+    }
+  },
+
+  "spec": {
+    "width": 260,
+    "height": 360,
+    "mark": {"type": "bar", "cornerRadiusEnd": 2},
+    "encoding": {
+      "x": {
+        "field": "percentage",
+        "type": "quantitative",
+        "title": "Percentage (%)",
+        "axis": {
+          "labelFontSize": 11,
+          "titleFontSize": 12,
+          "domain": false,
+          "tickSize": 3
+        }
+      },
+      "y": {
+        "field": "income_class",
+        "type": "ordinal",
+        "title": "Income Class (RM)",
+        "sort": [
+          "500 - 999",
+          "1000 - 1499",
+          "1500 - 1999",
+          "2000 - 2499",
+          "2500 - 2999",
+          "3000 - 3499",
+          "3500 - 3999",
+          "4000 - 4999",
+          "5000 and above"
+        ],
+        "axis": {
+          "labelFontSize": 10,
+          "titleFontSize": 12,
+          "domain": false
+        }
+      },
+      "color": {
+        "field": "location",
+        "type": "nominal",
+        "title": "Location",
+        "scale": {
+          "domain": ["Total", "Urban", "Rural"],
+          "range": ["#4472C4", "#ED7D31", "#70AD47"]
+        },
+        "legend": {
+          "orient": "bottom",
+          "direction": "horizontal",
+          "titleFontSize": 12,
+          "labelFontSize": 11
+        }
+      },
+      "tooltip": [
+        {"field": "year", "title": "Year"},
+        {"field": "income_class", "title": "Income Class (RM)"},
+        {"field": "location", "title": "Location"},
+        {"field": "percentage", "title": "Percentage (%)", "format": ".1f"}
+      ]
+    }
+  },
+
+  "config": {
+    "view": {"stroke": "transparent"},
+    "axis": {"labelFont": "Roboto", "titleFont": "Roboto"},
+    "font": "Open Sans"
+  }
+}

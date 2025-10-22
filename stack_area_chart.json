@@ -1,0 +1,33 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 510,
+  "height": 380,
+  "data": {"url": "consumption_expenditure.csv"},
+  "mark": "area",
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": "Year",
+      "axis": {"domain": false},
+      "scale": {"padding": 0}
+    },
+    "y": {
+      "field": "percent_share",
+      "type": "quantitative",
+      "axis": null,
+      "stack": "normalize"
+    },
+    "color": {
+      "field": "Expenditure group",
+      "type": "nominal",
+      "title": "Expenditure Category",
+      "scale": {"scheme": "category20b"}
+    },
+    "tooltip": [
+      {"field": "year", "title": "Year"},
+      {"field": "Expenditure group", "title": "Category"},
+      {"field": "percent_share", "title": "Share (%)", "format": ".1f"}
+    ]
+  }
+}
